@@ -51,7 +51,7 @@ export const appStoreApps = [
 
 export const appStoreUrl = (app) => `https://apps.apple.com/app/id${app.id}`
 
-// Miluno (1001) studio links at /1001. `slug` is the short path used in social
+// 1001 studio links at /1001 (social handles spell it "miluno"). `slug` is the short path used in social
 // posts (maupeon.com/1001/<slug>?c=<campaign>). Unio and Pasados de Yarda have
 // their own channels, so they stay out of this list.
 export const APPLE_PROVIDER_TOKEN = '127412127'

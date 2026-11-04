@@ -5,7 +5,7 @@ import { SimpleLayout } from '@/components/SimpleLayout'
 import { milunoApps } from '@/lib/apps'
 import { useTranslation } from '@/lib/useTranslation'
 
-// Link-in-bio page for the Miluno studio (@mil_uno_studio). Each card goes
+// Link-in-bio page for the 1001 studio (@mil_uno_studio). Each card goes
 // through /1001/<slug>?c=bio so the bio counts as its own campaign.
 export default function Miluno() {
   const { t } = useTranslation()
