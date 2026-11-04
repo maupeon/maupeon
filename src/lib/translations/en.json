@@ -572,5 +572,16 @@
         "body": "Only a ferry runs between Blue Book and the main island, and it carries one thing: a Notion table."
       }
     }
+  },
+  "miluno": {
+    "title": "Miluno · Apps",
+    "metaDescription": "Apps by the Miluno studio: Guardia, Cuño, ¿Te tocó?, Ubermensch, Tapmap and Posteando.",
+    "heading": "Miluno",
+    "intro": "Small apps that solve specific things. Pick one and download it.",
+    "appStore": "Download on the App Store",
+    "web": "Open website",
+    "items": {
+      "posteando": "Schedule your posts to every network from one place. Built for Latin America."
+    }
   }
 }

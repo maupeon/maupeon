@@ -50,3 +50,31 @@ export const appStoreApps = [
 ]
 
 export const appStoreUrl = (app) => `https://apps.apple.com/app/id${app.id}`
+
+// Miluno (1001) studio links at /1001. `slug` is the short path used in social
+// posts (maupeon.com/1001/<slug>?c=<campaign>). Unio and Pasados de Yarda have
+// their own channels, so they stay out of this list.
+export const APPLE_PROVIDER_TOKEN = '127412127'
+
+export const milunoApps = [
+  { slug: 'guardia', key: 'guardia' },
+  { slug: 'cuno', key: 'cuno' },
+  { slug: 'tetoco', key: 'teToco' },
+  { slug: 'ubermensch', key: 'ubermensch' },
+  { slug: 'tapmap', key: 'tapmap' },
+  { slug: 'posteando', key: 'posteando', name: 'Posteando', web: 'https://posteando.app/' },
+].map((entry) => ({ ...appStoreApps.find((app) => app.key === entry.key), ...entry }))
+
+// Campaign names end up in App Store Connect analytics (`ct`, max 40 chars).
+export function cleanCampaign(value) {
+  const campaign = String(value ?? '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40)
+  return campaign || 'web'
+}
+
+export function milunoDestination(app, campaign) {
+  if (app.web) {
+    return `${app.web}?utm_source=miluno&utm_medium=social&utm_campaign=${campaign}`
+  }
+  if (!APPLE_PROVIDER_TOKEN) return appStoreUrl(app)
+  return `https://apps.apple.com/app/apple-store/id${app.id}?pt=${APPLE_PROVIDER_TOKEN}&ct=${campaign}&mt=8`
+}
